@@ -21,7 +21,7 @@ export default () =>{
                 <View style={style.viewbox}>
                     <View style={style.boxEmail}>
                         <Text style={{color:"#f9596d", fontWeight:"800"}}>Email</Text>
-                         <TextInput placeholder="Email" placeholderTextColor="#ccc" style={{backgroundColor:"white", paddingHorizontal:0}}/>
+                         <TextInput placeholder="Email" placeholderTextColor="#ccc"  right={<TextInput.Icon icon={"email"}/>} style={{backgroundColor:"white", paddingHorizontal:0}}/>
                         <View style={style.hr}/>
                     </View>
 

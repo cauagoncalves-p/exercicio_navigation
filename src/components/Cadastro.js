@@ -30,7 +30,7 @@ export default () =>{
 
                     <View>
                         <Text style={{color:"#f9596d", fontWeight:"800"}}>Email</Text>
-                         <TextInput placeholder="Your email-address" placeholderTextColor="#ccc" style={{backgroundColor:"white", paddingHorizontal:0}}/>
+                         <TextInput placeholder="Your email-address" placeholderTextColor="#ccc"  right={<TextInput.Icon icon={"email"}/>} style={{backgroundColor:"white", paddingHorizontal:0}}/>
                         <View style={style.hr}/>
                     </View>
 
