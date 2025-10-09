@@ -1,8 +1,11 @@
-import React from "react";
-import { View, Text, StyleSheet, TextInput, TouchableOpacity, Image } from "react-native";
+import React, { useState } from "react";
+import { View, Text, StyleSheet, TouchableOpacity, Image, Linking } from "react-native";
+import { TextInput } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
+import  Icon  from "react-native-vector-icons/FontAwesome";
 export default () =>{
     const navigation = useNavigation();
+    const [Password, setPassword] = React.useState(false)
     return(
         <View style={style.container}>
             <View style={{width:"80%"}}>
@@ -18,33 +21,33 @@ export default () =>{
                 <View style={style.viewbox}>
                     <View style={style.boxEmail}>
                         <Text style={{color:"#f9596d", fontWeight:"800"}}>Email</Text>
-                        <TextInput placeholder="Email" style={{fontFamily:"sans-serif-condensed", color:"#000", fontWeight:"bold"}}/>
+                         <TextInput placeholder="Email" placeholderTextColor="#ccc" style={{backgroundColor:"white", paddingHorizontal:0}}/>
                         <View style={style.hr}/>
                     </View>
 
                     <View style={{marginTop:20}}>
                         <Text style={{color:"#f9596d", fontWeight:"800"}}>Password</Text>
-                        <TextInput placeholder="Password" style={{fontFamily:"sans-serif-condensed", color:"#000", fontWeight:"bold"}}/>
+                            <TextInput placeholder="Password" placeholderTextColor="#ccc" secureTextEntry={!Password} right={<TextInput.Icon icon={Password ? "eye-off": "eye"} onPress={() => setPassword(!Password)} />} style={{backgroundColor:"white", paddingHorizontal:0}}/>
                         <View style={style.hr}/>
                     </View>
-                    <TouchableOpacity onPress={() => navigation.navigate('Cadastro')} style={style.bottom}><Text style={style.bottomTxT}>Sign in</Text></TouchableOpacity>
+                    <TouchableOpacity style={style.bottom}><Text style={style.bottomTxT}>Sign in</Text></TouchableOpacity>
 
                     <Text style={style.TXToutherLogin}>Or use a of your socias profiles</Text>
                 
                     <View style={style.viewButtonLogin}>
-                        <TouchableOpacity style={style.bottomLoginGoogle}>
+                        <TouchableOpacity onPress={()=> Linking.openURL('https://www.google.com')} style={style.bottomLoginGoogle}>
                             <Image source={require("../assets/logo_login/google.png")} style={{height:40, width:40}}/>
                             <Text style={{color:"black", fontWeight:"500"}}>Google</Text>
                         </TouchableOpacity>
-                        <TouchableOpacity style={style.bottomLoginLinkedln}>
+                        <TouchableOpacity onPress={()=> Linking.openURL('https://www.linkedin.com/in/cau%C3%A3-gon%C3%A7alves-pereira/')} style={style.bottomLoginLinkedln}>
                             <Image source={require("../assets/logo_login/linkedin.png")} style={{height:40,width:40}}/>
                             <Text style={{color:"white", fontWeight:"500"}}>Linkedln</Text>
                         </TouchableOpacity>
                     </View>
 
                     <View style={style.viewOptionsLogin}>
-                        <Text style={{color:"#ccc", fontWeight:"700", fontSize:15}}>Forgot your password?</Text>
-                        <Text style={{color:"#f9596d", fontWeight:"700", fontSize:15}}>Sign Up</Text>
+                        <Text style={{color:"#ccc", fontWeight:"700", fontSize:15, cursor:"pointer"}}>Forgot your password?</Text>
+                        <Text onPress={() => navigation.navigate('Cadastro')} style={{color:"#f9596d", fontWeight:"700", fontSize:15, cursor:"pointer"}}>Sign Up</Text>
                     </View>
                 </View>
             </View>
@@ -102,7 +105,8 @@ const style = StyleSheet.create({
         color:"white",
         fontSize:20, 
         textAlign:"center", 
-        fontWeight:"500"
+        fontWeight:"500",
+        cursor:"pointer"
     },
     viewOptionsLogin:{
         flexDirection:"row",

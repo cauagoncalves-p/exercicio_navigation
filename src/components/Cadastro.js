@@ -1,8 +1,13 @@
 import React from "react";
-import { View, Text, StyleSheet, TextInput, TouchableOpacity, Image } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity, Image } from "react-native";
+import { TextInput } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
 export default () =>{
     const navigation = useNavigation();
+    const [Password, setPassword] = React.useState(false)
+    const [ConfirmPass, setConfirmPass] = React.useState(false)
+
+    const [check, setCheck] = React.useState(false)
     return(
         <View style={style.container}>
             <View style={{width:"80%"}}>
@@ -11,37 +16,44 @@ export default () =>{
                 </View>
 
                 <View style={style.viewbox}>
-                    <View style={style.boxEmail}>
+                    <View>
                         <Text style={{color:"#f9596d", fontWeight:"800"}}>Name</Text>
-                        <TextInput placeholder="Your fristy name" style={{fontFamily:"sans-serif-condensed", color:"#000", fontWeight:"bold"}}/>
+                         <TextInput placeholder="Your name" placeholderTextColor="#ccc" style={{backgroundColor:"white", paddingHorizontal:0}}/>
                         <View style={style.hr}/>
                     </View>
 
-                    <View style={style.boxEmail}>
+                    <View>
                         <Text style={{color:"#f9596d", fontWeight:"800"}}>Surname</Text>
-                        <TextInput placeholder="Your middle name" style={{fontFamily:"sans-serif-condensed", color:"#000", fontWeight:"bold"}}/>
+                         <TextInput placeholder="Your Surname" placeholderTextColor="#ccc" style={{backgroundColor:"white", paddingHorizontal:0}}/>
                         <View style={style.hr}/>
                     </View>
 
-                    <View style={style.boxEmail}>
+                    <View>
                         <Text style={{color:"#f9596d", fontWeight:"800"}}>Email</Text>
-                        <TextInput placeholder="Your email address" style={{fontFamily:"sans-serif-condensed", color:"#000", fontWeight:"bold"}}/>
+                         <TextInput placeholder="Your email-address" placeholderTextColor="#ccc" style={{backgroundColor:"white", paddingHorizontal:0}}/>
                         <View style={style.hr}/>
                     </View>
 
-                    <View style={{marginTop:20}}>
+                    <View>
                         <Text style={{color:"#f9596d", fontWeight:"800"}}>Password</Text>
-                        <TextInput placeholder="Your Password" style={{fontFamily:"sans-serif-condensed", color:"#000", fontWeight:"bold"}}/>
-                        <View style={style.hr}/>
+                            <TextInput placeholder="Your Password" placeholderTextColor="#ccc" secureTextEntry={!Password} right={<TextInput.Icon icon={Password ? "eye-off": "eye"} onPress={() => setPassword(!Password)} />} style={{backgroundColor:"white", paddingHorizontal:0}}/>
+                            <View style={style.hr}/>
                     </View>
-                    <TouchableOpacity onPress={() => navigation.navigate('Cadastro')} style={style.bottom}><Text style={style.bottomTxT}>Sign in</Text></TouchableOpacity>
 
-                    <Text style={style.TXToutherLogin}>Or use a of your socias profiles</Text>
-
-                    <View style={style.viewOptionsLogin}>
-                        <Text style={{color:"#ccc", fontWeight:"700", fontSize:15}}>Forgot your password?</Text>
-                        <Text style={{color:"#f9596d", fontWeight:"700", fontSize:15}}>Sign Up</Text>
+                    <View>
+                        <Text style={{color:"#f9596d", fontWeight:"800"}}>Confirm your Password</Text>
+                            <TextInput placeholder="Repeat your Password" placeholderTextColor="#ccc" secureTextEntry={!ConfirmPass} right={<TextInput.Icon icon={ConfirmPass ? "eye-off": "eye"} onPress={() => setConfirmPass(!ConfirmPass)} />} style={{backgroundColor:"white", paddingHorizontal:0}}/>
+                            <View style={style.hr}/>
                     </View>
+                    <View style={{flexDirection:"row", alignItems:"center", gap:10}}>
+                        <TouchableOpacity onPress={() => setCheck(!check)}
+                         style={{backgroundColor: check ? "#f9596d" : "white",borderColor: check ? "#f9596d" : "#000", borderWidth:1, padding:1, borderRadius:4}}><Image  source={ check ? require("../assets/logo_login/check.png") : require("../assets/logo_login/check_black.png")} style={{width:15, height:15}}/></TouchableOpacity>
+                        <Text>I agree to the <Text style={{color:"#f9596d", fontWeight:"800"}}>Terms of Service</Text> and<Text style={{color:"#f9596d", fontWeight:"800"}}> Privacy policy</Text></Text>
+                    </View>
+      
+                    <TouchableOpacity onPress={() => navigation.navigate('Cadastro')} style={style.bottom}><Text style={style.bottomTxT}>Continue</Text></TouchableOpacity>
+
+                    <Text style={style.TXToutherLogin}>Have an account<Text onPress={() => navigation.navigate('Login')} style={{color:"#f9596d", cursor:"pointer"}}> Sign In</Text></Text>
                 </View>
             </View>
         </View>
@@ -70,6 +82,7 @@ const style = StyleSheet.create({
     viewbox:{
         marginTop:20,
         width:"100%",
+        gap:20
     },
     hr:{
         borderBottomColor:"#ccc", 
@@ -100,35 +113,4 @@ const style = StyleSheet.create({
         textAlign:"center", 
         fontWeight:"500"
     },
-    viewOptionsLogin:{
-        flexDirection:"row",
-        justifyContent:"space-between",
-        marginTop:30
-    },
-    bottomLoginGoogle:{
-        width:"45%",
-        flexDirection:"row", 
-        alignItems:"center", 
-        gap:30, 
-        backgroundColor:"white", 
-        padding:5, 
-        borderRadius:5,
-        justifyContent:"center",
-        borderWidth:1, 
-        borderColor:"#CCC",
-        elevation:2
-
-
-    },
-    bottomLoginLinkedln:{
-        width:"45%",
-        flexDirection:"row", 
-        alignItems:"center", 
-        gap:30, 
-        backgroundColor:"#0A66C2", 
-        padding:5, 
-        borderRadius:5,
-        justifyContent:"center",
-        elevation:2
-    }
 })
