@@ -29,7 +29,7 @@ export default () =>{
            <View>
                 <View style={{position:"relative"}}>
                     <Text style={{color:"white", zIndex:1, position:"absolute", bottom:20, right:20, fontWeight:500, backgroundColor:"#000", padding:5, borderRadius:5}}>10 : 50</Text>
-                    <Image source={require("../assets/logo_Main/thumb_dragaoball.jpg")} style={{width:"100%", height:250}}/>
+                    <Image source={require("../assets/logo_Main/thumb_thumb_BlueLock")} style={{width:"100%", height:250}}/>
                 </View>
                <View style={{flexDirection:"row" ,gap:20, marginTop:20, alignItems:"center"}}>
                     <Avatar.Image size={40} source={require('../assets/logo_Main/goku.jpg')}/>
