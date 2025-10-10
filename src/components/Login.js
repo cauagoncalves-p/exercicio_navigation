@@ -30,7 +30,7 @@ export default () =>{
                             <TextInput placeholder="Password" placeholderTextColor="#ccc" secureTextEntry={!Password} right={<TextInput.Icon icon={Password ? "eye-off": "eye"} onPress={() => setPassword(!Password)} />} style={{backgroundColor:"white", paddingHorizontal:0}}/>
                         <View style={style.hr}/>
                     </View>
-                    <TouchableOpacity style={style.bottom}><Text style={style.bottomTxT}>Sign in</Text></TouchableOpacity>
+                    <TouchableOpacity onPress={() => navigation.navigate('Main')} style={style.bottom}><Text style={style.bottomTxT}>Sign in</Text></TouchableOpacity>
 
                     <Text style={style.TXToutherLogin}>Or use a of your socias profiles</Text>
                 
@@ -46,7 +46,7 @@ export default () =>{
                     </View>
 
                     <View style={style.viewOptionsLogin}>
-                        <Text style={{color:"#ccc", fontWeight:"700", fontSize:15, cursor:"pointer"}}>Forgot your password?</Text>
+                        <Text onPress={() => navigation.navigate('EnviarEmailTrocaSenha')} style={{color:"#ccc", fontWeight:"700", fontSize:15, cursor:"pointer"}}>Forgot your password?</Text>
                         <Text onPress={() => navigation.navigate('Cadastro')} style={{color:"#f9596d", fontWeight:"700", fontSize:15, cursor:"pointer"}}>Sign Up</Text>
                     </View>
                 </View>
