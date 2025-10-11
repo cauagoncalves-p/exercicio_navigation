@@ -15,8 +15,8 @@ export default () =>{
         <SafeAreaView style={style.container}>
             <NavigationContainer>
                 <Stack.Navigator>
-                    <Stack.Screen name="Main" component={Main}></Stack.Screen>
                     <Stack.Screen name="Login" component={Login}></Stack.Screen>
+                    <Stack.Screen name="Main" component={Main}></Stack.Screen>
                     <Stack.Screen name="EnviarEmailTrocaSenha" options={{title:"Confirm email to receive the code "}} component={EnviarEmailTrocaSenha}></Stack.Screen>
                     <Stack.Screen name="EsquecerSenha" options={{title:"Send code for Change Password"}} component={EsquecerSenha}></Stack.Screen>
                     <Stack.Screen name="Splash" component={Splash}  options={{headerShown:false}}></Stack.Screen>
