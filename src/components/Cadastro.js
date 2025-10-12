@@ -53,7 +53,7 @@ export default () =>{
       
                     <TouchableOpacity onPress={() => navigation.navigate('Cadastro')} style={style.bottom}><Text style={style.bottomTxT}>Continue</Text></TouchableOpacity>
 
-                    <Text style={style.TXToutherLogin}>Have an account<Text onPress={() => navigation.navigate('Login')} style={{color:"#f9596d", cursor:"pointer"}}> Sign In</Text></Text>
+                    <Text style={style.TXToutherLogin}>Have an account<Text onPress={() => navigation.navigate('Login')} style={{color:"#f9596d", cursor:"pointer"}}>  Sign In</Text></Text>
                 </View>
             </View>
         </View>
